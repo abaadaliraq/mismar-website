@@ -83,13 +83,14 @@ body {
   transform: none;
 }
 
-.motion-ready .motion-reveal[data-motion-variant="slide-soft"] {
-  transform: translate3d(18px, 0, 0);
-}
+@media (min-width: 48rem) {
+  .motion-ready .motion-reveal[data-motion-variant="slide-soft"] {
+    transform: translate3d(18px, 0, 0);
+  }
 
-.motion-ready[dir="rtl"] .motion-reveal[data-motion-variant="slide-soft"],
-.motion-ready :dir(rtl).motion-reveal[data-motion-variant="slide-soft"] {
-  transform: translate3d(-18px, 0, 0);
+  .motion-ready .motion-reveal[data-motion-variant="slide-soft"]:where(:dir(rtl)) {
+    transform: translate3d(-18px, 0, 0);
+  }
 }
 
 .motion-ready .motion-reveal.is-visible {

@@ -54,7 +54,7 @@ export default function SiteMotion({ children }: Props) {
 
     const revealItems = Array.from(
       document.querySelectorAll<HTMLElement>(
-        "main > section, main article, main [data-motion-reveal], footer",
+        "main > section:not([data-motion-static]), main article, main [data-motion-reveal], footer",
       ),
     );
 

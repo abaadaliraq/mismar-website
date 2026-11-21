@@ -56,7 +56,7 @@ export default function ProjectsTicketCard({ locale = "ar" }: Props) {
         <div className="order-2 grid border-t border-[#2a1005]/15 md:order-1 md:border-l md:border-t-0">
           <div className="grid grid-cols-[72px_minmax(0,1fr)] border-b border-[#2a1005]/15 md:grid-cols-[90px_1fr]">
             <div className="flex flex-col items-center justify-center border-l border-[#2a1005]/15 py-5">
-              <span className="text-3xl font-light leading-none">
+              <span className="text-3xl font-light leading-none max-md:[&:dir(ltr)]:text-xl">
                 {t.date}
               </span>
               <span className="mt-1 text-xs text-[#2a1005]/55">2026</span>
@@ -67,7 +67,7 @@ export default function ProjectsTicketCard({ locale = "ar" }: Props) {
                 {t.label}
               </p>
 
-              <h2 className="text-xl font-light leading-snug md:text-3xl">{t.title}</h2>
+              <h2 className="text-xl font-light leading-snug md:text-3xl max-md:[&:dir(ltr)]:text-lg">{t.title}</h2>
 
               <p className="mt-3 text-sm font-light leading-7 text-[#2a1005]/65">
                 {t.subtitle}

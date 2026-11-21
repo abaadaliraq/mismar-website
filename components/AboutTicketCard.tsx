@@ -74,7 +74,7 @@ export default function AboutTicketCard({ locale = "ar" }: Props) {
                 {t.label}
               </p>
 
-              <h2 className="text-xl font-light leading-snug md:text-3xl">{t.title}</h2>
+              <h2 className="text-xl font-light leading-snug md:text-3xl max-md:[&:dir(ltr)]:text-lg">{t.title}</h2>
 
               <p className="mt-3 text-sm font-light leading-7 text-[#2a1005]/65">
                 {t.subtitle}

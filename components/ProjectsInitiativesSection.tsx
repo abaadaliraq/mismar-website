@@ -22,6 +22,7 @@ export default function ProjectsInitiativesSection({ locale = "ar" }: Props) {
     <section
       id="projects"
       dir={t.dir}
+      data-motion-static
       className="bg-[#f3ede5] px-6 py-20 text-[#2a1005] md:px-16 md:py-28"
     >
       <div className="mx-auto max-w-[1400px]">
