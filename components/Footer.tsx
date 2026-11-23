@@ -130,7 +130,9 @@ export default function Footer({ locale = "ar" }: Props) {
       className="relative overflow-hidden bg-[#160905] text-white"
     >
       <img
-        src="/images/footer.jpg"
+        loading="lazy"
+        decoding="async"
+        src="/images/web/footer.webp"
         alt=""
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
@@ -271,7 +273,9 @@ export default function Footer({ locale = "ar" }: Props) {
             className="group inline-flex items-center justify-center gap-2 text-[10px] tracking-[0.16em] text-white/48 transition hover:text-[#2f9c95] md:justify-self-center"
           >
             <img
-              src="/images/abaad-logo.png"
+              loading="lazy"
+              decoding="async"
+              src="/images/web/abaad-logo.webp"
               alt="Abaad Al-Iraq logo"
               className="h-5 w-5 object-contain opacity-65 transition group-hover:opacity-100"
             />

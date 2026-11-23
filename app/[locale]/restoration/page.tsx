@@ -117,7 +117,7 @@ export default async function RestorationPage({
         </div>
 
         <img
-          src="/images/restoration-hero.jpg"
+          src="/images/web/restoration-hero.webp"
           alt={t.heroImageAlt}
           className="h-[300px] w-full object-cover md:h-[440px]"
         />

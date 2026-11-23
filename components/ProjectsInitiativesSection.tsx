@@ -63,6 +63,8 @@ export default function ProjectsInitiativesSection({ locale = "ar" }: Props) {
                   {hasCover && (
                     <>
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={project.image}
                         alt={project.title}
                         className="h-full w-full object-cover transition duration-700 hover:scale-105"

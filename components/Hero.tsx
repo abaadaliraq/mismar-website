@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -22,17 +22,17 @@ const content = {
     dir: "rtl",
     slides: [
       {
-        image: "/images/hero-1.jpg",
+        image: "/images/web/hero-1",
         title: "معارض وورش للفنانين",
         text: "نفتح مساحة للفنانين والشباب عبر ورش فنية وتراثية وتاريخية تثقيفية.",
       },
       {
-        image: "/images/hero-2.jpg",
+        image: "/images/web/hero-2",
         title: "إحياء بيوت التراث",
         text: "نعيد تحويل البيوت التراثية إلى وجهات ثقافية وسياحية حيّة.",
       },
       {
-        image: "/images/hero-3.jpg",
+        image: "/images/web/hero-3",
         title: "من بيت التحفيات إلى العالم",
         text: "من بغداد، نعيد تقديم التراث العراقي بروح معاصرة.",
       },
@@ -70,17 +70,17 @@ const content = {
     dir: "ltr",
     slides: [
       {
-        image: "/images/hero-1.jpg",
+        image: "/images/web/hero-1",
         title: "Exhibitions and workshops for artists",
         text: "We create a space for artists and youth through artistic, heritage, and historical workshops.",
       },
       {
-        image: "/images/hero-2.jpg",
+        image: "/images/web/hero-2",
         title: "Reviving heritage houses",
         text: "We transform heritage houses into living cultural and touristic destinations.",
       },
       {
-        image: "/images/hero-3.jpg",
+        image: "/images/web/hero-3",
         title: "From Bayt Al-Tuhafiyat to the world",
         text: "From Baghdad, we present Iraqi heritage with a contemporary artistic voice.",
       },
@@ -118,17 +118,17 @@ const content = {
     dir: "rtl",
     slides: [
       {
-        image: "/images/hero-1.jpg",
+        image: "/images/web/hero-1",
         title: "پێشانگا و وۆرکشۆپ بۆ هونەرمەندان",
         text: "شوێنێک دەکەینەوە بۆ هونەرمەندان و گەنجان.",
       },
       {
-        image: "/images/hero-2.jpg",
+        image: "/images/web/hero-2",
         title: "زیندووکردنەوەی ماڵە کەلەپوورییەکان",
         text: "ماڵە کەلەپوورییەکان دەگۆڕین بۆ شوێنی کولتووری و گەشتیاری.",
       },
       {
-        image: "/images/hero-3.jpg",
+        image: "/images/web/hero-3",
         title: "لە ماڵی التحفیاتەوە بۆ جیهان",
         text: "لە بەغدا، کەلەپووری عێراقی بە زمانێکی نوێ پێشکەش دەکەین.",
       },
@@ -169,14 +169,32 @@ export default function Hero({ locale = "ar" }: Props) {
 
   const [index, setIndex] = useState(0);
   const slide = t.slides[index];
+  const slideImage = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % t.slides.length);
-    }, 5000);
+    const image = slideImage.current;
+    if (!image) return;
 
-    return () => clearInterval(timer);
-  }, [t.slides.length]);
+    let timer: number | undefined;
+    const scheduleNextSlide = () => {
+      timer = window.setTimeout(() => {
+        setIndex((previous) => (previous + 1) % t.slides.length);
+      }, 5000);
+    };
+
+    if (image.complete) {
+      scheduleNextSlide();
+    } else {
+      image.addEventListener("load", scheduleNextSlide, { once: true });
+      image.addEventListener("error", scheduleNextSlide, { once: true });
+    }
+
+    return () => {
+      window.clearTimeout(timer);
+      image.removeEventListener("load", scheduleNextSlide);
+      image.removeEventListener("error", scheduleNextSlide);
+    };
+  }, [index, t.slides.length]);
 
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
@@ -189,16 +207,21 @@ export default function Hero({ locale = "ar" }: Props) {
   return (
     <section
       id="home"
+      data-motion-static
       dir={t.dir}
       className="relative h-[92vh] min-h-[650px] overflow-hidden bg-black text-white"
     >
       {/* SLIDE IMAGE */}
-      <img
-        key={slide.image}
-        src={slide.image}
-        alt={slide.title}
-        className="absolute inset-0 h-full w-full object-cover transition-all duration-1000"
-      />
+      <picture key={slide.image}>
+        <source media="(width < 48rem)" srcSet={`${slide.image}-mobile.webp`} />
+        <img
+          ref={slideImage}
+          src={`${slide.image}.webp`}
+          alt={slide.title}
+          fetchPriority={index === 0 ? "high" : undefined}
+          className="absolute inset-0 h-full w-full object-cover transition-all duration-1000"
+        />
+      </picture>
 
       {/* DARK OVERLAY */}
       <div className="absolute inset-0 bg-black/42" />

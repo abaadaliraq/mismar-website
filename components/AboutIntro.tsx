@@ -128,7 +128,9 @@ export default function AboutIntro({ locale = "ar" }: Props) {
 
           <div className="absolute right-[19%] top-[13%] z-10 h-44 w-36 overflow-hidden">
             <img
-              src="/images/about/about-main.jpg"
+              loading="lazy"
+              decoding="async"
+              src="/images/web/about-main.webp"
               alt={t.imageAltMain}
               className="h-full w-full object-cover"
             />
@@ -136,7 +138,9 @@ export default function AboutIntro({ locale = "ar" }: Props) {
 
           <div className="absolute right-[44%] top-[25%] z-20 h-36 w-32 overflow-hidden">
             <img
-              src="/images/about/about-detail-01.jpg"
+              loading="lazy"
+              decoding="async"
+              src="/images/web/about-detail-01.webp"
               alt={t.imageAltDetail01}
               className="h-full w-full object-cover"
             />
@@ -144,7 +148,9 @@ export default function AboutIntro({ locale = "ar" }: Props) {
 
           <div className="absolute left-[5%] top-[37%] z-30 h-56 w-[285px] overflow-hidden md:w-[350px]">
             <img
-              src="/images/about/about-detail-02.jpg"
+              loading="lazy"
+              decoding="async"
+              src="/images/web/about-detail-02.webp"
               alt={t.imageAltDetail02}
               className="h-full w-full object-cover"
             />

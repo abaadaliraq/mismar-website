@@ -29,37 +29,37 @@ const content: Record<
       {
         name: "أزاد طارق محمد علي طاهر الجزراوي",
         role: "رئيس مؤسسة مسمار للثقافة والتنمية المستدامة",
-        image: "/images/azad.jpg",
+        image: "/images/web/azad.webp",
         imagePosition: "center 18%",
       },
       {
         name: "هندرين طارق محمد علي طاهر الجزراوي",
         role: "نائب رئيس المؤسسة",
-        image: "/images/hindreen.jpg",
+        image: "/images/web/hindreen.webp",
         imagePosition: "55% 22%",
       },
       {
         name: "الدكتورة بتول موفق",
         role: "عضو الهيئة الإدارية ومسؤولة التخطيط المعماري وإحياء التراث العمراني",
-        image: "/images/dr-batool.jpg",
+        image: "/images/web/dr-batool.webp",
         imagePosition: "center 20%",
       },
       {
         name: "الدكتور قيس حسين رشيد محمد المكاصيص",
         role: "عضو الهيئة الإدارية ومسؤول شؤون الآثار والتراث",
-        image: "/images/dr.qaies.png",
+        image: "/images/web/dr.qaies.webp",
         imagePosition: "center 18%",
       },
       {
         name: "جعفر درويش علي الكناني",
         role: "عضو الهيئة الإدارية ومسؤول المتابعة والإعلام",
-        image: "/images/jafaar.jpg",
+        image: "/images/web/jafaar.webp",
         imagePosition: "center 18%",
       },
       {
         name: "شيركو طارق محمد علي طاهر الجزراوي",
         role: "عضو الهيئة الإدارية ومسؤول التوثيق والبحث الأثري",
-        image: "/images/sherko.jpg",
+        image: "/images/web/sherko.webp",
         imagePosition: "center 18%",
       },
     ],
@@ -72,37 +72,37 @@ const content: Record<
       {
         name: "Azad Tariq Mohammed Ali Taher Al-Jazrawi",
         role: "President of MISMAR Foundation for Culture and Sustainable Development",
-        image: "/images/azad.jpg",
+        image: "/images/web/azad.webp",
         imagePosition: "center 18%",
       },
       {
         name: "Hendren Tariq Mohammed Ali Taher Al-Jazrawi",
         role: "Vice President of the Foundation",
-        image: "/images/hindreen.jpg",
+        image: "/images/web/hindreen.webp",
         imagePosition: "55% 22%",
       },
       {
         name: "Dr. Batool Mowaffaq",
         role: "Board Member and Architectural Planning & Urban Heritage Revival Officer",
-        image: "/images/dr-batool.jpg",
+        image: "/images/web/dr-batool.webp",
         imagePosition: "center 20%",
       },
       {
         name: "Dr. Qais Hussein Rasheed Mohammed Al-Makasies",
         role: "Board Member and Antiquities & Heritage Affairs Officer",
-        image: "/images/dr.qaies.png",
+        image: "/images/web/dr.qaies.webp",
         imagePosition: "center 18%",
       },
       {
         name: "Jaafar Darwish Ali Al-Kinani",
         role: "Board Member and Follow-up & Media Officer",
-        image: "/images/jafaar.jpg",
+        image: "/images/web/jafaar.webp",
         imagePosition: "center 18%",
       },
       {
         name: "Sherko Tariq Mohammed Ali Taher Al-Jazrawi",
         role: "Board Member and Archaeological Documentation & Research Officer",
-        image: "/images/sherko.jpg",
+        image: "/images/web/sherko.webp",
         imagePosition: "center 18%",
       },
     ],
@@ -115,37 +115,37 @@ const content: Record<
       {
         name: "ئازاد تارق محمد علی تاهر الجزراوی",
         role: "سەرۆکی دامەزراوەی مسمار بۆ کولتوور و گەشەپێدانی بەردەوام",
-        image: "/images/azad.jpg",
+        image: "/images/web/azad.webp",
         imagePosition: "center 18%",
       },
       {
         name: "هەندرین تارق محمد علی تاهر الجزراوی",
         role: "جێگری سەرۆکی دامەزراوە",
-        image: "/images/hindreen.jpg",
+        image: "/images/web/hindreen.webp",
         imagePosition: "55% 22%",
       },
       {
         name: "د. بتول موفق",
         role: "ئەندامی دەستەی کارگێڕی و بەرپرسی پلاندانانی تەلارسازی و زیندووکردنەوەی کەلەپووری شارستانی",
-        image: "/images/dr-batool.jpg",
+        image: "/images/web/dr-batool.webp",
         imagePosition: "center 20%",
       },
       {
         name: "د. قیس حسین رشید محمد المکاصیص",
         role: "ئەندامی دەستەی کارگێڕی و بەرپرسی کاروباری شوێنەوار و کەلەپوور",
-        image: "/images/dr.qaies.png",
+        image: "/images/web/dr.qaies.webp",
         imagePosition: "center 18%",
       },
       {
         name: "جعفر درویش علی الکنانی",
         role: "ئەندامی دەستەی کارگێڕی و بەرپرسی بەدواداچوون و ڕاگەیاندن",
-        image: "/images/jafaar.jpg",
+        image: "/images/web/jafaar.webp",
         imagePosition: "center 18%",
       },
       {
         name: "شیرکۆ تارق محمد علی تاهر الجزراوی",
         role: "ئەندامی دەستەی کارگێڕی و بەرپرسی تۆمارکردن و توێژینەوەی شوێنەواری",
-        image: "/images/sherko.jpg",
+        image: "/images/web/sherko.webp",
         imagePosition: "center 18%",
       },
     ],
@@ -190,6 +190,8 @@ export default function AdministrativeBoardSection({ locale = "ar" }: Props) {
                 }`}
               >
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={member.image}
                   alt={member.name}
                   style={{ objectPosition: member.imagePosition ?? "center top" }}

@@ -159,7 +159,7 @@ export default async function ActivitiesPage({ params }: Props) {
 
         <div className="mt-12 md:mt-0">
           <img
-            src="/images/workshop-cover.jpg"
+            src="/images/web/workshop-cover.webp"
             alt={t.heroImageAlt}
             className="h-[420px] w-full object-cover"
           />
@@ -214,6 +214,8 @@ export default async function ActivitiesPage({ params }: Props) {
 
             <div className="relative h-[320px] md:h-auto">
               <img
+                loading="lazy"
+                decoding="async"
                 src={item.image}
                 alt={item.title}
                 className="h-full w-full object-cover"

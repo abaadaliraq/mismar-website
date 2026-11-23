@@ -7,7 +7,7 @@ type Props = {
   locale?: Locale;
 };
 
-const ticketImage = "/images/projects/projects-cover.jpg";
+const ticketImage = "/images/web/projects-cover.webp";
 
 const content = {
   ar: {
@@ -94,6 +94,8 @@ export default function ProjectsTicketCard({ locale = "ar" }: Props) {
 
         <div className="order-1 relative h-[260px] overflow-hidden md:order-2 md:h-[340px]">
           <img
+            loading="lazy"
+            decoding="async"
             src={ticketImage}
             alt={t.title}
             className="h-full w-full object-cover transition duration-700 group-hover:scale-105"

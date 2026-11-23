@@ -12,23 +12,8 @@ const prefersReducedMotion = () =>
 
 export default function SiteMotion({ children }: Props) {
   const pathname = usePathname();
-  const [isLoading, setIsLoading] = useState(true);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const didMount = useRef(false);
-
-  useEffect(() => {
-    const finishLoading = () => {
-      requestAnimationFrame(() => setIsLoading(false));
-    };
-
-    if (document.readyState === "complete") {
-      finishLoading();
-    } else {
-      window.addEventListener("load", finishLoading, { once: true });
-    }
-
-    return () => window.removeEventListener("load", finishLoading);
-  }, []);
 
   useEffect(() => {
     if (!didMount.current) {
@@ -140,13 +125,6 @@ export default function SiteMotion({ children }: Props) {
 
   return (
     <>
-      <div
-        className={`site-loader ${isLoading ? "is-active" : ""}`}
-        aria-hidden={!isLoading}
-      >
-        <img src="/images/mismar-logo.png" alt="" />
-      </div>
-
       <div
         className={`page-transition ${isTransitioning ? "is-active" : ""}`}
         aria-hidden="true"

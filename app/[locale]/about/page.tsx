@@ -155,7 +155,7 @@ export default async function AboutPage({
           </div>
 
           <img
-            src="/images/about-hero.jpg"
+            src="/images/web/about-hero.webp"
             alt={t.heroImageAlt}
             className="h-[280px] w-full object-cover object-center md:h-[430px]"
           />
@@ -184,7 +184,9 @@ export default async function AboutPage({
 
       <section className="h-[220px] overflow-hidden md:h-[320px]">
         <img
-          src="/images/about-01.jpg"
+          loading="lazy"
+          decoding="async"
+          src="/images/web/about-01.webp"
           alt={t.stripImageAlt}
           className="h-full w-full object-cover object-[center_58%]"
         />

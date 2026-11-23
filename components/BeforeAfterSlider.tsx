@@ -46,6 +46,8 @@ export default function BeforeAfterSlider() {
       <div className="grid gap-6 md:grid-cols-2">
         <div>
           <img
+            loading="lazy"
+            decoding="async"
             src={slides[index].before}
             alt="Before restoration"
             className="h-[300px] w-full object-cover md:h-[520px]"
@@ -55,6 +57,8 @@ export default function BeforeAfterSlider() {
 
         <div>
           <img
+            loading="lazy"
+            decoding="async"
             src={slides[index].after}
             alt="After restoration"
             className="h-[300px] w-full object-cover md:h-[520px]"
