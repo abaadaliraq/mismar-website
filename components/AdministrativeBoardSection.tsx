@@ -39,12 +39,6 @@ const content: Record<
         imagePosition: "55% 22%",
       },
       {
-        name: "الدكتورة بتول موفق",
-        role: "عضو الهيئة الإدارية ومسؤولة التخطيط المعماري وإحياء التراث العمراني",
-        image: "/images/web/dr-batool.webp",
-        imagePosition: "center 20%",
-      },
-      {
         name: "الدكتور قيس حسين رشيد محمد المكاصيص",
         role: "عضو الهيئة الإدارية ومسؤول شؤون الآثار والتراث",
         image: "/images/web/dr.qaies.webp",
@@ -82,12 +76,6 @@ const content: Record<
         imagePosition: "55% 22%",
       },
       {
-        name: "Dr. Batool Mowaffaq",
-        role: "Board Member and Architectural Planning & Urban Heritage Revival Officer",
-        image: "/images/web/dr-batool.webp",
-        imagePosition: "center 20%",
-      },
-      {
         name: "Dr. Qais Hussein Rasheed Mohammed Al-Makasies",
         role: "Board Member and Antiquities & Heritage Affairs Officer",
         image: "/images/web/dr.qaies.webp",
@@ -123,12 +111,6 @@ const content: Record<
         role: "جێگری سەرۆکی دامەزراوە",
         image: "/images/web/hindreen.webp",
         imagePosition: "55% 22%",
-      },
-      {
-        name: "د. بتول موفق",
-        role: "ئەندامی دەستەی کارگێڕی و بەرپرسی پلاندانانی تەلارسازی و زیندووکردنەوەی کەلەپووری شارستانی",
-        image: "/images/web/dr-batool.webp",
-        imagePosition: "center 20%",
       },
       {
         name: "د. قیس حسین رشید محمد المکاصیص",
